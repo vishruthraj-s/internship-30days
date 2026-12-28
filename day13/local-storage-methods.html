@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage Methods</title>
+</head>
+<body>
+
+    <h1>Local Storage Methods</h1>
+
+    <input type="text" id="studentName" placeholder="Enter your name">
+
+    <button onclick="saveName()">Save Name</button>
+    <button onclick="getName()">Get Name</button>
+
+    <h3 id="output"></h3>
+
+    <script>
+        // Save data
+        function saveName() {
+            const name = document.getElementById("studentName").value;
+
+            if (name.trim() === "") {
+                alert("Please enter your name!");
+                return;
+            }
+
+            localStorage.setItem("studentName", name);
+
+            alert("Name saved successfully!");
+        }
+
+        // Retrieve data
+        function getName() {
+            const name = localStorage.getItem("studentName");
+
+            if (name === null) {
+                document.getElementById("output").textContent =
+                    "No name found!";
+            } else {
+                document.getElementById("output").textContent =
+                    "Welcome, " + name;
+            }
+        }
+    </script>
+
+</body>
+</html>

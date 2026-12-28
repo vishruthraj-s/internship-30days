@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records App</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .student {
+            background: #f8fafc;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .student h3 {
+            margin: 0 0 8px;
+        }
+
+        #message {
+            color: #15803d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Records App</h1>
+
+        <h2>Add Student</h2>
+
+        <input type="number" id="studentId" placeholder="Student ID">
+        <input type="text" id="studentName" placeholder="Student Name">
+        <input type="text" id="department" placeholder="Department">
+        <input type="number" id="marks" placeholder="Marks">
+
+        <button onclick="addStudent()">Add Student</button>
+
+        <p id="message"></p>
+
+        <h2>Student Records</h2>
+
+        <div id="studentList"></div>
+
+    </div>
+
+    <script>
+        // Load existing records from Local Storage
+        let students = JSON.parse(
+            localStorage.getItem("students")
+        ) || [];
+
+        // Display students
+        function displayStudents() {
+            const studentList = document.getElementById("studentList");
+
+            studentList.innerHTML = "";
+
+            if (students.length === 0) {
+                studentList.textContent = "No student records found.";
+                return;
+            }
+
+            students.forEach(function(student) {
+                const div = document.createElement("div");
+
+                div.className = "student";
+
+                div.innerHTML = `
+                    <h3>${student.name}</h3>
+                    <p>ID: ${student.id}</p>
+                    <p>Department: ${student.department}</p>
+                    <p>Marks: ${student.marks}</p>
+                    <button class="delete-btn"
+                        onclick="deleteStudent(${student.id})">
+                        Delete
+                    </button>
+                `;
+
+                studentList.appendChild(div);
+            });
+        }
+
+        // Save records
+        function saveStudents() {
+            localStorage.setItem(
+                "students",
+                JSON.stringify(students)
+            );
+        }
+
+        // Add student
+        function addStudent() {
+            const id = Number(document.getElementById("studentId").value);
+            const name = document.getElementById("studentName").value.trim();
+            const department = document.getElementById("department").value.trim();
+            const marks = Number(document.getElementById("marks").value);
+
+            if (
+                !Number.isInteger(id) || id <= 0 ||
+                name === "" ||
+                department === "" ||
+                document.getElementById("marks").value === "" ||
+                !Number.isFinite(marks) ||
+                marks < 0 || marks > 100
+            ) {
+                alert("Please enter valid student details!");
+                return;
+            }
+
+            const alreadyExists = students.some(
+                student => student.id === id
+            );
+
+            if (alreadyExists) {
+                alert("Student ID already exists!");
+                return;
+            }
+
+            const student = {
+                id: id,
+                name: name,
+                department: department,
+                marks: marks
+            };
+
+            students.push(student);
+
+            saveStudents();
+            displayStudents();
+
+            document.getElementById("studentId").value = "";
+            document.getElementById("studentName").value = "";
+            document.getElementById("department").value = "";
+            document.getElementById("marks").value = "";
+
+            document.getElementById("message").textContent =
+                "Student added successfully!";
+        }
+
+        // Delete student
+        function deleteStudent(id) {
+            students = students.filter(
+                student => student.id !== id
+            );
+
+            saveStudents();
+            displayStudents();
+
+            document.getElementById("message").textContent =
+                "Student deleted successfully!";
+        }
+
+        // Initial display
+        displayStudents();
+    </script>
+
+</body>
+</html>

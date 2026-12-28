@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage</title>
+</head>
+<body>
+
+    <h1>Introduction to Local Storage</h1>
+
+    <button onclick="saveData()">Save Data</button>
+    <button onclick="showData()">Show Data</button>
+
+    <p id="output">Click a button.</p>
+
+    <script>
+        function saveData() {
+            localStorage.setItem("studentName", "Vishruth");
+            localStorage.setItem("department", "CSE");
+
+            alert("Data saved successfully!");
+        }
+
+        function showData() {
+            const name = localStorage.getItem("studentName");
+            const department = localStorage.getItem("department");
+
+            document.getElementById("output").textContent =
+                "Name: " + name + " | Department: " + department;
+        }
+    </script>
+
+</body>
+</html>

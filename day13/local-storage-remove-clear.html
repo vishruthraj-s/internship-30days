@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove and Clear Local Storage</title>
+</head>
+<body>
+
+    <h1>Local Storage Remove and Clear</h1>
+
+    <button onclick="saveData()">Save Data</button>
+    <button onclick="removeData()">Remove Name</button>
+    <button onclick="clearData()">Clear All</button>
+    <button onclick="showData()">Show Data</button>
+
+    <p id="output"></p>
+
+    <script>
+        function saveData() {
+            localStorage.setItem("studentName", "Vishruth");
+            localStorage.setItem("department", "CSE");
+            localStorage.setItem("college", "Panimalar");
+
+            alert("Data saved!");
+        }
+
+        function removeData() {
+            localStorage.removeItem("studentName");
+
+            alert("Student name removed!");
+        }
+
+        function clearData() {
+            localStorage.clear();
+
+            alert("All Local Storage data cleared!");
+        }
+
+        function showData() {
+            const name = localStorage.getItem("studentName");
+            const department = localStorage.getItem("department");
+            const college = localStorage.getItem("college");
+
+            document.getElementById("output").textContent =
+                "Name: " + name +
+                " | Department: " + department +
+                " | College: " + college;
+        }
+    </script>
+
+</body>
+</html>
