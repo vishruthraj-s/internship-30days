@@ -1,0 +1,12 @@
+{
+  "name": "day16",
+  "version": "1.0.0",
+  "description": "Day 16 - Node.js and npm",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
